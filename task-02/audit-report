@@ -16,3 +16,10 @@
 
 ### Audit Limitation
 Only one repository architecture issue was confirmed. No additional accessibility defects are reported without sufficient evidence. Further manual testing is required to identify any additional issues.
+WEB-003 – Consignment Number Visibility at 300% Zoom
+- Page: India Post Tracking Page
+- WCAG Reference: 2.1 – 1.4.10 Reflow
+- Severity: Medium
+- Evidence: At 300% browser zoom, the consignment number field receives keyboard focus but is not visually visible.
+- User Impact: Users who rely on browser zoom may have difficulty locating and using the field.
+- Recommendation: Ensure the field remains visible and usable at 300% zoom with proper responsive reflow.
