@@ -1,0 +1,42 @@
+# Task 02 – Accessibility Baseline & Repository Architecture Audit
+
+## 1. Website Audited
+- Website: India Post
+- URL: https://www.indiapost.gov.in/
+- Tool: Google Chrome Lighthouse
+- Audit area: Accessibility
+
+## 2. Lighthouse Results
+- Accessibility score: 100/100
+
+The automated Lighthouse accessibility audit returned a score of 100/100.
+
+## 3. Manual Accessibility Checks
+
+### Keyboard Navigation
+- Keyboard navigation was tested using the Tab key.
+- Navigation proceeded through the page controls.
+- The footer navigation links received keyboard focus.
+- A visible focus indicator was observed on the About Us link.
+- Cookie controls were keyboard accessible.
+
+### HTML Structure
+The following HTML landmarks were located during inspection:
+- `<header>`
+- `<nav>`
+- `<main>`
+- `<footer>`
+
+### Accessible Labels
+- The website header contains an `aria-label` describing the Department of Posts header.
+- The Consignment / Money Order Number field has a placeholder and an associated visible label.
+- The association between the label and input still requires confirmation.
+
+### Offscreen Content
+An occurrence of `aria-hidden="true"` was found. Its purpose and implementation still require verification.
+
+## 4. Limitations
+Some Lighthouse manual checks remain unverified. The automated score does not establish that every accessibility requirement has been manually satisfied.
+
+## 5. Conclusion
+The India Post website received a Lighthouse accessibility score of 100/100. Keyboard navigation and several HTML landmarks were verified manually. Further inspection is needed before making conclusions about the remaining manual accessibility checks.
