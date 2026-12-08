@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible enterprise dashboard">
+  <title>Enterprise Dashboard</title>
+</head>
+
+<body>
+
+  <header>
+    <h1>Enterprise Dashboard</h1>
+
+    <nav aria-label="Main navigation">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#reports">Reports</a>
+      <a href="#users">Users</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </header>
+
+  <aside aria-label="Sidebar navigation">
+    <h2>Quick Menu</h2>
+    <nav aria-label="Sidebar menu">
+      <ul>
+        <li><a href="#dashboard">Overview</a></li>
+        <li><a href="#reports">Analytics</a></li>
+        <li><a href="#users">User Management</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="dashboard">
+
+    <section aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Dashboard Overview</h2>
+
+      <article>
+        <h3>Total Users</h3>
+        <p>1,250 registered users</p>
+      </article>
+
+      <article>
+        <h3>Active Projects</h3>
+        <p>25 ongoing projects</p>
+      </article>
+    </section>
+
+    <section id="reports" aria-labelledby="reports-heading">
+      <h2 id="reports-heading">Reports</h2>
+
+      <table>
+        <caption>Project Status Report</caption>
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col">Manager</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Website Development</td>
+            <td>Priya</td>
+            <td>In Progress</td>
+          </tr>
+          <tr>
+            <td>Mobile Application</td>
+            <td>Ruth</td>
+            <td>Completed</td>
+          </tr>
+          <tr>
+            <td>Database Design</td>
+            <td>Arun</td>
+            <td>Pending</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="users" aria-labelledby="users-heading">
+      <h2 id="users-heading">User Management</h2>
+
+      <form action="#" method="get">
+        <fieldset>
+          <legend>Add New User</legend>
+
+          <label for="username">Full Name</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            autocomplete="name"
+          >
+
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+          >
+
+          <label for="role">User Role</label>
+          <select id="role" name="role" required>
+            <option value="">Select a role</option>
+            <option value="admin">Admin</option>
+            <option value="manager">Manager</option>
+            <option value="user">User</option>
+          </select>
+
+          <button type="submit">Add User</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <section id="settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Settings</h2>
+      <p>Manage your dashboard preferences here.</p>
+
+      <button type="button" id="openDialog">
+        Open Settings Dialog
+      </button>
+
+      <dialog id="settingsDialog" aria-labelledby="dialogTitle">
+        <h2 id="dialogTitle">Dashboard Settings</h2>
+        <p>Settings dialog opened successfully.</p>
+        <button type="button" id="closeDialog">
+          Close
+        </button>
+      </dialog>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Enterprise Dashboard. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const dialog = document.getElementById("settingsDialog");
+
+    document.getElementById("openDialog").addEventListener("click", () => {
+      dialog.showModal();
+    });
+
+    document.getElementById("closeDialog").addEventListener("click", () => {
+      dialog.close();
+    });
+  </script>
+
+</body>
+</html>
+Create accessible semantic HTML dashboard.
