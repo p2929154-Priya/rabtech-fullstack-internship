@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive enterprise dashboard demo">
+  <title>Responsive Dashboard - Task 04</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Enterprise Dashboard</h1>
+
+    <nav aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#reports">Reports</a>
+      <a href="#users">Users</a>
+    </nav>
+
+    <button type="button" id="themeButton">
+      Toggle Dark Mode
+    </button>
+  </header>
+
+  <aside>
+    <h2>Dashboard Menu</h2>
+    <nav aria-label="Sidebar navigation">
+      <ul>
+        <li><a href="#overview">Dashboard</a></li>
+        <li><a href="#reports">Reports</a></li>
+        <li><a href="#users">Manage Users</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+
+    <section id="overview" aria-labelledby="overviewHeading">
+      <h2 id="overviewHeading">Overview</h2>
+
+      <article>
+        <h3>Total Users</h3>
+        <p>1,250</p>
+      </article>
+
+      <article>
+        <h3>Active Projects</h3>
+        <p>24</p>
+      </article>
+    </section>
+
+    <section id="reports" aria-labelledby="reportsHeading">
+      <h2 id="reportsHeading">Recent Reports</h2>
+
+      <table>
+        <caption>Project status report</caption>
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col">Status</th>
+            <th scope="col">Progress</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Website Design</td>
+            <td>Completed</td>
+            <td>100%</td>
+          </tr>
+          <tr>
+            <td>Mobile Application</td>
+            <td>In Progress</td>
+            <td>65%</td>
+          </tr>
+          <tr>
+            <td>Database System</td>
+            <td>Pending</td>
+            <td>30%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="users" aria-labelledby="usersHeading">
+      <h2 id="usersHeading">Add New User</h2>
+
+      <form action="#" method="get">
+        <label for="userName">Full Name</label>
+        <input type="text" id="userName" name="userName" required>
+
+        <label for="userEmail">Email Address</label>
+        <input type="email" id="userEmail" name="userEmail" required>
+
+        <button type="submit">Add User</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Enterprise Dashboard | Responsive Design Task 04</p>
+  </footer>
+
+  <script>
+    const themeButton = document.getElementById("themeButton");
+
+    themeButton.addEventListener("click", function () {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+
+      if (currentTheme === "dark") {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    });
+  </script>
+
+</body>
+</html>
+Create responsive dashboard demo page
