@@ -1,7 +1,7 @@
 // Accessible dashboard dialog controls
 const dialog = document.getElementById("settingsDialog");
-const openButton = document.getElementById("openSettings");
-const closeButton = document.getElementById("closeSettings");
+const openButton = document.getElementById("openDialog");
+const closeButton = document.getElementById("closeDialog");
 
 if (dialog && openButton && closeButton) {
   openButton.addEventListener("click", () => {
@@ -12,4 +12,4 @@ if (dialog && openButton && closeButton) {
     dialog.close();
   });
 }
-Add accessible dashboard JavaScript
+Fix dashboard dialog controls
