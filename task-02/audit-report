@@ -23,3 +23,39 @@ WEB-003 – Consignment Number Visibility at 300% Zoom
 - Evidence: At 300% browser zoom, the consignment number field receives keyboard focus but is not visually visible.
 - User Impact: Users who rely on browser zoom may have difficulty locating and using the field.
 - Recommendation: Ensure the field remains visible and usable at 300% zoom with proper responsive reflow.
+### WEB-004: Tracking Results Table Structure
+
+- **Page/Component:** India Post Tracking Results – Booking Details and Transit History
+- **WCAG Reference:** WCAG 2.1 – 1.3.1 Info and Relationships
+- **Observation:** An external accessibility report dated 18 February 2026 raised concerns that tracking results may not use standard HTML table structures.
+- **Potential User Impact:** Screen-reader users may have difficulty understanding booking details and transit history.
+- **Recommendation:** Use semantic HTML tables with properly associated row and column headers.
+- **Severity:** Medium (provisional)
+- **Owner:** Development Team
+- **Status:** Needs verification – externally reported.
+
+### WEB-005: Tracking Results Focus Announcement
+
+- **Page/Component:** India Post Tracking Results – Dynamic Results
+- **WCAG Reference:** WCAG 2.1 – 4.1.3 Status Messages
+- **Observation:** An external accessibility report raised concerns that updated tracking results may not be announced to screen-reader users.
+- **Potential User Impact:** Screen-reader users may not know when tracking results have appeared.
+- **Recommendation:** Ensure dynamically updated tracking results are programmatically announced to assistive technologies.
+- **Severity:** Medium (provisional)
+- **Owner:** Development Team
+- **Status:** Needs verification – externally reported.
+
+### WEB-006: Tracking Status Accessible Labels
+
+- **Page/Component:** India Post Tracking Results – Status Updates
+- **WCAG Reference:** WCAG 2.1 – 4.1.2 Name, Role, Value
+- **Observation:** An external accessibility report raised concerns that some tracking status updates may lack descriptive accessible labels.
+- **Potential User Impact:** Screen-reader users may not receive meaningful information about tracking status updates.
+- **Recommendation:** Provide meaningful accessible names and programmatically determinable status information.
+- **Severity:** Medium (provisional)
+- **Owner:** Development Team
+- **Status:** Needs verification – externally reported.
+
+### Evidence Source
+
+AccessIndia mailing-list report dated 18 February 2026. These observations are externally reported and have not been independently reproduced during this audit.
