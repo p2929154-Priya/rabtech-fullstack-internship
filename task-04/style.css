@@ -1,0 +1,343 @@
+/* TASK 04: Responsive Design Tokens & Mobile-First CSS */
+
+/* 1. Design tokens */
+:root {
+  color-scheme: light;
+  --color-primary: #17365d;
+  --color-secondary: #3973a5;
+  --color-accent: #e07800;
+  --color-background: #f2f5fa;
+  --color-surface: rgba(255, 255, 255, 0.82);
+  --color-text: #222f3e;
+  --color-border: #d8e0eb;
+
+  --font-family: Arial, sans-serif;
+  --font-small: 0.875rem;
+  --font-normal: 1rem;
+  --font-large: 1.5rem;
+  --font-heading: 2rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+
+  --shadow-soft: 0 4px 16px rgba(20, 40, 70, 0.10);
+  --transition: 0.25s ease;
+}
+
+/* 2. Dark theme variables */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #9bc5f2;
+  --color-secondary: #6fa8dc;
+  --color-background: #17202c;
+  --color-surface: rgba(37, 49, 65, 0.9);
+  --color-text: #f2f5fa;
+  --color-border: #45546a;
+  --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. Global mobile-first styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-family);
+  font-size: var(--font-normal);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+/* 4. Header and navigation */
+header {
+  padding: var(--space-4);
+  color: white;
+  background: linear-gradient(120deg, #17365d, #3973a5);
+  box-shadow: var(--shadow-soft);
+}
+
+header h1 {
+  margin-top: 0;
+  font-size: var(--font-large);
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  padding: var(--space-2);
+  border-radius: var(--radius-small);
+  transition: background var(--transition);
+}
+
+header nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 5. Sidebar */
+aside {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+}
+
+aside ul {
+  list-style: none;
+  padding: 0;
+}
+
+aside a {
+  display: block;
+  padding: var(--space-2);
+  color: var(--color-primary);
+  text-decoration: none;
+  border-radius: var(--radius-small);
+}
+
+aside a:hover {
+  background: var(--color-background);
+}
+
+/* 6. Main dashboard grid */
+main {
+  min-width: 0;
+  padding: var(--space-3);
+}
+
+section,
+article,
+form {
+  min-width: 0;
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+}
+
+article {
+  transition: transform var(--transition),
+              box-shadow var(--transition);
+}
+
+article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(20, 40, 70, 0.15);
+}
+
+/* 7. Responsive data table */
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  overflow-wrap: anywhere;
+}
+
+th,
+td {
+  padding: var(--space-2);
+  text-align: left;
+  border: 1px solid var(--color-border);
+}
+
+th {
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+/* 8. Accessible forms and buttons */
+label {
+  display: block;
+  margin-top: var(--space-3);
+  font-weight: bold;
+}
+
+input,
+select,
+button {
+  max-width: 100%;
+  padding: var(--space-2);
+  margin-top: var(--space-2);
+  font: inherit;
+  border-radius: var(--radius-small);
+}
+
+input,
+select {
+  width: 100%;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+button {
+  color: white;
+  background: var(--color-primary);
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* 9. Keyboard focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* 10. Modal dialog */
+dialog {
+  width: min(90%, 480px);
+  padding: var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-soft);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* 11. Footer */
+footer {
+  padding: var(--space-3);
+  color: white;
+  text-align: center;
+  background: #17365d;
+}
+
+/* 12. Small mobile screens - 320px */
+@media (min-width: 320px) {
+  main {
+    padding: var(--space-2);
+  }
+
+  header nav a {
+    font-size: var(--font-small);
+  }
+}
+
+/* 13. Tablet screens - 768px */
+@media (min-width: 768px) {
+  header h1 {
+    font-size: var(--font-heading);
+  }
+
+  body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+  }
+
+  header {
+    grid-area: header;
+  }
+
+  aside {
+    grid-area: sidebar;
+    border-right: 1px solid var(--color-border);
+  }
+
+  main {
+    grid-area: main;
+    padding: var(--space-4);
+  }
+
+  footer {
+    grid-area: footer;
+  }
+
+  main section:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  main section:first-child h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 14. Laptop screens - 1024px */
+@media (min-width: 1024px) {
+  body {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  main {
+    padding: var(--space-5);
+  }
+
+  main section:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  section,
+  article {
+    padding: var(--space-4);
+  }
+}
+
+/* 15. Large desktop screens - 1440px */
+@media (min-width: 1440px) {
+  body {
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+
+  main {
+    padding: 2.5rem;
+  }
+
+  main section:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 16. Prevent oversized content */
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+* {
+  overflow-wrap: break-word;
+}
+Add responsive design tokens and mobile-first CSS
